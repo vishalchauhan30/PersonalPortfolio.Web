@@ -194,6 +194,7 @@ let activeProjectCategory = "All";
 let revealObserver = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
+  initCustomCursor();
   initThemeToggle();
   initAmbientCanvas();
   initScrollControls();
@@ -201,6 +202,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   initKineticHeadline();
   initProfileCardTilt();
   initCopyButtons();
+  initMagneticButtons();
 
   await loadPortfolioData();
 
@@ -211,9 +213,127 @@ document.addEventListener("DOMContentLoaded", async () => {
   initModals();
   initBlurReveal();
   initSpotlightCards();
+  initTextScramble();
+  initCounterAnimation();
 });
 
-// Subtle Interactive Constellation Canvas
+// Custom animated cursor
+function initCustomCursor() {
+  const dot = document.getElementById("cursor-dot");
+  const ring = document.getElementById("cursor-ring");
+  if (!dot || !ring) return;
+  if (window.matchMedia("(hover: none)").matches) return;
+
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+  let isHovering = false;
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+  }, { passive: true });
+
+  document.addEventListener("mousedown", () => ring.classList.add("clicking"));
+  document.addEventListener("mouseup", () => ring.classList.remove("clicking"));
+
+  // Hover detection on interactive elements
+  const hoverEls = "a, button, .spotlight-card, .filter-tab, .proj-tab, .copy-chip, .nav-list a";
+  document.querySelectorAll(hoverEls).forEach(el => {
+    el.addEventListener("mouseenter", () => { isHovering = true; ring.classList.add("hovering"); });
+    el.addEventListener("mouseleave", () => { isHovering = false; ring.classList.remove("hovering"); });
+  });
+
+  // Smooth ring follow with lerp
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.14;
+    ringY += (mouseY - ringY) * 0.14;
+    ring.style.left = ringX + "px";
+    ring.style.top = ringY + "px";
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+}
+
+// Magnetic effect on primary buttons
+function initMagneticButtons() {
+  if (window.matchMedia("(hover: none)").matches) return;
+
+  document.querySelectorAll(".btn-primary, .btn-secondary").forEach(btn => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) * 0.22;
+      const dy = (e.clientY - cy) * 0.22;
+      btn.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
+    });
+
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+      btn.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
+      setTimeout(() => { btn.style.transition = ""; }, 400);
+    });
+  });
+}
+
+// Text scramble on section titles
+function initTextScramble() {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%";
+
+  document.querySelectorAll(".section-title").forEach(el => {
+    const original = el.textContent;
+    let frame = 0, interval = null;
+
+    el.addEventListener("mouseenter", () => {
+      clearInterval(interval);
+      frame = 0;
+      const len = original.length;
+      interval = setInterval(() => {
+        el.textContent = original.split("").map((char, i) => {
+          if (char === " ") return " ";
+          if (i < frame / 1.8) return original[i];
+          return chars[Math.floor(Math.random() * chars.length)];
+        }).join("");
+        frame++;
+        if (frame > len * 1.8) {
+          clearInterval(interval);
+          el.textContent = original;
+        }
+      }, 28);
+    });
+
+    el.addEventListener("mouseleave", () => {
+      clearInterval(interval);
+      el.textContent = original;
+    });
+  });
+}
+
+// Counter animation with easing
+function initCounterAnimation() {
+  // Additional observer for section visibility — handled per metric cell
+  document.querySelectorAll(".metric-cell").forEach(cell => {
+    cell.addEventListener("mouseenter", () => {
+      const num = cell.querySelector(".metric-num");
+      if (num) {
+        num.style.transform = "scale(1.08)";
+        num.style.color = "var(--accent)";
+        num.style.transition = "transform 0.3s var(--ease-spring), color 0.3s ease";
+      }
+    });
+    cell.addEventListener("mouseleave", () => {
+      const num = cell.querySelector(".metric-num");
+      if (num) {
+        num.style.transform = "";
+        num.style.color = "";
+      }
+    });
+  });
+}
+
+// Enhanced Interactive Constellation Canvas with colored particles & mouse repel
 function initAmbientCanvas() {
   const canvas = document.getElementById("bg-canvas");
   if (!canvas) return;
@@ -233,37 +353,59 @@ function initAmbientCanvas() {
     mouse.y = e.clientY;
   }, { passive: true });
 
-  const count = w > 820 ? 44 : 20;
+  const colorSets = {
+    dark: ["59, 130, 246", "99, 102, 241", "139, 92, 246", "16, 185, 129"],
+    light: ["37, 99, 235", "79, 70, 229", "109, 40, 217", "5, 150, 105"]
+  };
+
+  const count = w > 820 ? 55 : 24;
   const nodes = Array.from({ length: count }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.42,
-    vy: (Math.random() - 0.5) * 0.42,
-    r: Math.random() * 1.5 + 0.9
+    vx: (Math.random() - 0.5) * 0.38,
+    vy: (Math.random() - 0.5) * 0.38,
+    r: Math.random() * 2 + 0.8,
+    colorIdx: Math.floor(Math.random() * 4)
   }));
 
   function tick() {
     ctx.clearRect(0, 0, w, h);
     const isLight = document.body.classList.contains("theme-light");
-    const rgb = isLight ? "37, 99, 235" : "96, 165, 250";
+    const colors = isLight ? colorSets.light : colorSets.dark;
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
+
+      // Mouse repel effect
+      const mdx = n.x - mouse.x;
+      const mdy = n.y - mouse.y;
+      const mDist = Math.hypot(mdx, mdy);
+      if (mDist < 100) {
+        const force = (100 - mDist) / 100 * 0.5;
+        n.vx += (mdx / mDist) * force;
+        n.vy += (mdy / mDist) * force;
+      }
+
+      // Speed limit
+      const speed = Math.hypot(n.vx, n.vy);
+      if (speed > 1.2) { n.vx *= 0.95; n.vy *= 0.95; }
+
       n.x += n.vx;
       n.y += n.vy;
 
       if (n.x < 0 || n.x > w) n.vx *= -1;
       if (n.y < 0 || n.y > h) n.vy *= -1;
 
-      ctx.fillStyle = `rgba(${rgb}, ${isLight ? 0.25 : 0.45})`;
+      const rgb = colors[n.colorIdx];
+      ctx.fillStyle = `rgba(${rgb}, ${isLight ? 0.3 : 0.5})`;
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       ctx.fill();
 
-      const mDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-      if (mDist < 160) {
-        ctx.strokeStyle = `rgba(${rgb}, ${0.22 * (1 - mDist / 160)})`;
-        ctx.lineWidth = 0.9;
+      // Mouse attraction line (brighter)
+      if (mDist < 180) {
+        ctx.strokeStyle = `rgba(${rgb}, ${0.28 * (1 - mDist / 180)})`;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(n.x, n.y);
         ctx.lineTo(mouse.x, mouse.y);
@@ -273,9 +415,9 @@ function initAmbientCanvas() {
       for (let j = i + 1; j < nodes.length; j++) {
         const m = nodes[j];
         const dist = Math.hypot(n.x - m.x, n.y - m.y);
-        if (dist < 135) {
-          ctx.strokeStyle = `rgba(${rgb}, ${(isLight ? 0.08 : 0.14) * (1 - dist / 135)})`;
-          ctx.lineWidth = 0.75;
+        if (dist < 140) {
+          ctx.strokeStyle = `rgba(${rgb}, ${(isLight ? 0.1 : 0.17) * (1 - dist / 140)})`;
+          ctx.lineWidth = 0.8;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(m.x, m.y);
@@ -361,9 +503,10 @@ function initKineticHeadline() {
   const phrases = [
     "Custom Web Apps",
     "Client Websites",
-    ".NET & Sage Automations",
-    "Waysup Connect Solutions",
-    "WPF Desktop Software"
+    ".NET Automations",
+    "Waysup Connect",
+    "WPF Desktop Tools",
+    "Angular Platforms"
   ];
   let idx = 0;
 
@@ -373,8 +516,8 @@ function initKineticHeadline() {
       idx = (idx + 1) % phrases.length;
       el.textContent = phrases[idx];
       el.classList.remove("swapping");
-    }, 340);
-  }, 2800);
+    }, 380);
+  }, 2600);
 }
 
 // Subtle 3D Tilt on Profile Card
