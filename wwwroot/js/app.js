@@ -1,6 +1,6 @@
 /**
- * Vishal Chauhan — Executive Portfolio & Freelance Studio (2026)
- * Core Stack: .NET • Angular • WPF • SQL Server • Freelance Web Apps & Websites
+ * Vishal Chauhan — Bespoke English Charcoal & Champagne Portfolio (2026)
+ * Core Stack: .NET • Angular • WPF • SQL Server • Freelance Web Studio
  */
 
 const FALLBACK_DATA = {
@@ -11,11 +11,11 @@ const FALLBACK_DATA = {
     photo: "images/profile.jpg",
     tagline: "Building scalable web applications, custom client websites, .NET & Sage automation pipelines, and WPF desktop software.",
     location: "Vadodara, Gujarat, India",
-    email: "developer.dotnet@example.com",
+    email: "vishalchauhan0812@gmail.com",
     phone: "+91 9725095241",
     linkedin: "https://linkedin.com/in/dotnet-angular-expert",
     github: "https://github.com/dotnet-angular-dev",
-    summary: "Software Engineer at Waysup India PVT LTD (Vadodara, Gujarat) and Freelance Web Application Developer. Specialized in .NET, Angular, WPF, and SQL Server — delivering Waysup Connect (Angular & WPF), API-to-Sage integrations (Mews, Monstock, AGI, CAP, Exchange Rates), ISO 20022 banking file & QR modules, plus custom websites and web apps for freelance clients.",
+    summary: "Software Engineer at Waysup India PVT LTD (Vadodara, Gujarat) and Freelance Web Developer. Crafting modern Angular web platforms, WPF desktop applications, .NET & Sage API automations, SQL Server pipelines, and custom websites for clients.",
     metrics: [
       { label: "Core Stack", value: "4", suffix: "+", description: ".NET • Angular • WPF • SQL" },
       { label: "Integrations", value: "5", suffix: "+", description: "Sage, Mews, Monstock, AGI, CAP" },
@@ -192,156 +192,143 @@ let currentPortfolioData = FALLBACK_DATA;
 let activeSkillCategory = "All";
 let activeProjectCategory = "All";
 let revealObserver = null;
+let scrollVelocity = 0;
 
 document.addEventListener("DOMContentLoaded", async () => {
+  dismissPreloader();
   initCustomCursor();
+  initClickAnimations();
   initThemeToggle();
-  initAmbientCanvas();
+  initAtelierCanvas();
   initScrollControls();
   initMobileDrawer();
   initKineticHeadline();
   initProfileCardTilt();
   initCopyButtons();
-  initMagneticButtons();
 
   await loadPortfolioData();
 
+  initMagneticButtons();
   initNavigation();
   initSkillFilters();
   initProjectFilters();
   initContactForm();
   initModals();
-  initBlurReveal();
+  initMaskReveal();
   initSpotlightCards();
-  initTextScramble();
-  initCounterAnimation();
 });
 
-// Custom animated cursor
+// Preloader Curtain Lift
+function dismissPreloader() {
+  const el = document.getElementById("preloader");
+  if (!el) return;
+  setTimeout(() => el.classList.add("done"), 550);
+}
+
+// Bespoke Cursor Dot & Trailing Ring
 function initCustomCursor() {
   const dot = document.getElementById("cursor-dot");
   const ring = document.getElementById("cursor-ring");
-  if (!dot || !ring) return;
-  if (window.matchMedia("(hover: none)").matches) return;
+  if (!dot || !ring || window.matchMedia("(hover: none)").matches) return;
 
-  let mouseX = 0, mouseY = 0;
-  let ringX = 0, ringY = 0;
-  let isHovering = false;
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  dot.style.opacity = "0";
+  ring.style.opacity = "0";
 
   document.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.left = mouseX + "px";
-    dot.style.top = mouseY + "px";
+    mx = e.clientX;
+    my = e.clientY;
+    dot.style.opacity = "1";
+    ring.style.opacity = "1";
+    dot.style.left = `${mx}px`;
+    dot.style.top = `${my}px`;
   }, { passive: true });
 
   document.addEventListener("mousedown", () => ring.classList.add("clicking"));
   document.addEventListener("mouseup", () => ring.classList.remove("clicking"));
 
-  // Hover detection on interactive elements
-  const hoverEls = "a, button, .spotlight-card, .filter-tab, .proj-tab, .copy-chip, .nav-list a";
-  document.querySelectorAll(hoverEls).forEach(el => {
-    el.addEventListener("mouseenter", () => { isHovering = true; ring.classList.add("hovering"); });
-    el.addEventListener("mouseleave", () => { isHovering = false; ring.classList.remove("hovering"); });
+  const hoverSel = "a, button, .spotlight-card, .filter-btn, .proj-btn, .copy-btn, .tag-chip";
+  document.addEventListener("mouseover", (e) => {
+    if (e.target.closest(hoverSel)) ring.classList.add("hovering");
+  });
+  document.addEventListener("mouseout", (e) => {
+    if (e.target.closest(hoverSel)) ring.classList.remove("hovering");
   });
 
-  // Smooth ring follow with lerp
-  function animateRing() {
-    ringX += (mouseX - ringX) * 0.14;
-    ringY += (mouseY - ringY) * 0.14;
-    ring.style.left = ringX + "px";
-    ring.style.top = ringY + "px";
-    requestAnimationFrame(animateRing);
+  function loop() {
+    rx += (mx - rx) * 0.14;
+    ry += (my - ry) * 0.14;
+    ring.style.left = `${rx}px`;
+    ring.style.top = `${ry}px`;
+    requestAnimationFrame(loop);
   }
-  animateRing();
+  loop();
 }
 
-// Magnetic effect on primary buttons
-function initMagneticButtons() {
-  if (window.matchMedia("(hover: none)").matches) return;
+// Global Click Shockwave, Champagne Sparks & Card Click Pulse
+const canvasRipples = [];
+function initClickAnimations() {
+  document.addEventListener("pointerdown", (e) => {
+    const x = e.clientX;
+    const y = e.clientY;
 
-  document.querySelectorAll(".btn-primary, .btn-secondary").forEach(btn => {
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) * 0.22;
-      const dy = (e.clientY - cy) * 0.22;
-      btn.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
-    });
+    // 1. Canvas shockwave
+    canvasRipples.push({ x, y, r: 4, maxR: 120, alpha: 0.75 });
 
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "";
-      btn.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
-      setTimeout(() => { btn.style.transition = ""; }, 400);
-    });
-  });
+    // 2. Concentric DOM ripple rings
+    const ringOuter = document.createElement("span");
+    ringOuter.className = "click-ripple";
+    ringOuter.style.left = `${x}px`;
+    ringOuter.style.top = `${y}px`;
+    document.body.appendChild(ringOuter);
+
+    const ringInner = document.createElement("span");
+    ringInner.className = "click-ripple-inner";
+    ringInner.style.left = `${x}px`;
+    ringInner.style.top = `${y}px`;
+    document.body.appendChild(ringInner);
+
+    setTimeout(() => {
+      ringOuter.remove();
+      ringInner.remove();
+    }, 680);
+
+    // 3. Radial champagne sparks
+    const sparkCount = 8;
+    for (let i = 0; i < sparkCount; i++) {
+      const spark = document.createElement("span");
+      spark.className = "click-spark";
+      const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+      const dist = 24 + Math.random() * 24;
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+      spark.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 600);
+    }
+
+    // 4. Card click flash
+    const card = e.target.closest(".spotlight-card");
+    if (card) {
+      card.classList.remove("card-clicked");
+      void card.offsetWidth;
+      card.classList.add("card-clicked");
+    }
+  }, { passive: true });
 }
 
-// Text scramble on section titles
-function initTextScramble() {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%";
-
-  document.querySelectorAll(".section-title").forEach(el => {
-    const original = el.textContent;
-    let frame = 0, interval = null;
-
-    el.addEventListener("mouseenter", () => {
-      clearInterval(interval);
-      frame = 0;
-      const len = original.length;
-      interval = setInterval(() => {
-        el.textContent = original.split("").map((char, i) => {
-          if (char === " ") return " ";
-          if (i < frame / 1.8) return original[i];
-          return chars[Math.floor(Math.random() * chars.length)];
-        }).join("");
-        frame++;
-        if (frame > len * 1.8) {
-          clearInterval(interval);
-          el.textContent = original;
-        }
-      }, 28);
-    });
-
-    el.addEventListener("mouseleave", () => {
-      clearInterval(interval);
-      el.textContent = original;
-    });
-  });
-}
-
-// Counter animation with easing
-function initCounterAnimation() {
-  // Additional observer for section visibility — handled per metric cell
-  document.querySelectorAll(".metric-cell").forEach(cell => {
-    cell.addEventListener("mouseenter", () => {
-      const num = cell.querySelector(".metric-num");
-      if (num) {
-        num.style.transform = "scale(1.08)";
-        num.style.color = "var(--accent)";
-        num.style.transition = "transform 0.3s var(--ease-spring), color 0.3s ease";
-      }
-    });
-    cell.addEventListener("mouseleave", () => {
-      const num = cell.querySelector(".metric-num");
-      if (num) {
-        num.style.transform = "";
-        num.style.color = "";
-      }
-    });
-  });
-}
-
-// Enhanced Interactive Constellation Canvas with colored particles & mouse repel
-function initAmbientCanvas() {
+// Flowing Wave Ribbons + Shooting Stars + Bokeh Dust + Click Waves Canvas
+function initAtelierCanvas() {
   const canvas = document.getElementById("bg-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
   let w = canvas.width = window.innerWidth;
   let h = canvas.height = window.innerHeight;
-  const mouse = { x: -9999, y: -9999 };
+  let time = 0;
+  const mouse = { x: w * 0.5, y: h * 0.5, active: false };
+  const meteors = [];
 
   window.addEventListener("resize", () => {
     w = canvas.width = window.innerWidth;
@@ -351,95 +338,188 @@ function initAmbientCanvas() {
   window.addEventListener("mousemove", (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    mouse.active = true;
   }, { passive: true });
 
-  const colorSets = {
-    dark: ["59, 130, 246", "99, 102, 241", "139, 92, 246", "16, 185, 129"],
-    light: ["37, 99, 235", "79, 70, 229", "109, 40, 217", "5, 150, 105"]
-  };
-
-  const count = w > 820 ? 55 : 24;
-  const nodes = Array.from({ length: count }, () => ({
+  const particleCount = w > 860 ? 64 : 28;
+  const particles = Array.from({ length: particleCount }, (_, idx) => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.38,
-    vy: (Math.random() - 0.5) * 0.38,
-    r: Math.random() * 2 + 0.8,
-    colorIdx: Math.floor(Math.random() * 4)
+    vx: (Math.random() - 0.5) * 0.42,
+    vy: (Math.random() - 0.5) * 0.42 - 0.1,
+    r: idx % 7 === 0 ? Math.random() * 2.4 + 1.5 : Math.random() * 1.5 + 0.6,
+    isBrass: idx % 2 === 0,
+    isBokeh: idx % 7 === 0,
+    phase: Math.random() * Math.PI * 2
   }));
 
-  function tick() {
+  function spawnMeteor() {
+    meteors.push({
+      x: Math.random() * w * 0.8 + w * 0.1,
+      y: -20,
+      len: 75 + Math.random() * 70,
+      speed: 5.5 + Math.random() * 4,
+      angle: Math.PI * 0.28 + (Math.random() - 0.5) * 0.15,
+      alpha: 0.75
+    });
+  }
+  setInterval(() => {
+    if (meteors.length < 3) spawnMeteor();
+  }, 2600);
+  setTimeout(spawnMeteor, 900);
+
+  function render() {
+    // Accelerate wave time subtly with scroll velocity
+    const velBoost = Math.min(Math.abs(scrollVelocity) * 0.0025, 0.045);
+    time += 0.009 + velBoost;
+    scrollVelocity *= 0.9;
+
     ctx.clearRect(0, 0, w, h);
+
     const isLight = document.body.classList.contains("theme-light");
-    const colors = isLight ? colorSets.light : colorSets.dark;
+    const brassRgb = isLight ? "154, 118, 59" : "201, 169, 110";
+    const slateRgb = isLight ? "92, 102, 114" : "148, 163, 184";
 
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
+    // 1. Five Flowing Silk Wave Ribbons responding to scroll & cursor
+    const waveConfigs = [
+      { amp: 44, freq: 0.0034, speed: 1.05, yBase: h * 0.22, alpha: isLight ? 0.13 : 0.14, rgb: slateRgb, lw: 0.9 },
+      { amp: 52, freq: 0.0030, speed: 0.95, yBase: h * 0.36, alpha: isLight ? 0.18 : 0.22, rgb: brassRgb, lw: 1.2 },
+      { amp: 66, freq: 0.0022, speed: 0.72, yBase: h * 0.54, alpha: isLight ? 0.14 : 0.16, rgb: slateRgb, lw: 1.05 },
+      { amp: 42, freq: 0.0038, speed: 1.32, yBase: h * 0.72, alpha: isLight ? 0.16 : 0.17, rgb: brassRgb, lw: 0.95 },
+      { amp: 34, freq: 0.0044, speed: 1.55, yBase: h * 0.88, alpha: isLight ? 0.11 : 0.12, rgb: slateRgb, lw: 0.8 }
+    ];
 
-      // Mouse repel effect
-      const mdx = n.x - mouse.x;
-      const mdy = n.y - mouse.y;
-      const mDist = Math.hypot(mdx, mdy);
-      if (mDist < 100) {
-        const force = (100 - mDist) / 100 * 0.5;
-        n.vx += (mdx / mDist) * force;
-        n.vy += (mdy / mDist) * force;
-      }
-
-      // Speed limit
-      const speed = Math.hypot(n.vx, n.vy);
-      if (speed > 1.2) { n.vx *= 0.95; n.vy *= 0.95; }
-
-      n.x += n.vx;
-      n.y += n.vy;
-
-      if (n.x < 0 || n.x > w) n.vx *= -1;
-      if (n.y < 0 || n.y > h) n.vy *= -1;
-
-      const rgb = colors[n.colorIdx];
-      ctx.fillStyle = `rgba(${rgb}, ${isLight ? 0.3 : 0.5})`;
+    waveConfigs.forEach(cfg => {
       ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.strokeStyle = `rgba(${cfg.rgb}, ${cfg.alpha})`;
+      ctx.lineWidth = cfg.lw;
 
-      // Mouse attraction line (brighter)
-      if (mDist < 180) {
-        ctx.strokeStyle = `rgba(${rgb}, ${0.28 * (1 - mDist / 180)})`;
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(n.x, n.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.stroke();
+      const dynamicAmp = cfg.amp + Math.min(Math.abs(scrollVelocity) * 0.6, 28);
+      for (let x = 0; x <= w; x += 22) {
+        const mouseInfluence = mouse.active
+          ? Math.exp(-Math.pow((x - mouse.x) / 260, 2)) * ((mouse.y - cfg.yBase) * 0.16)
+          : 0;
+        const y = cfg.yBase
+          + Math.sin(x * cfg.freq + time * cfg.speed) * dynamicAmp
+          + Math.cos(x * cfg.freq * 0.6 - time * 0.55) * (dynamicAmp * 0.42)
+          + mouseInfluence;
+
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // 2. Diagonal Champagne Meteor Streaks
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += Math.cos(m.angle) * m.speed;
+      m.y += Math.sin(m.angle) * m.speed;
+      m.alpha -= 0.0065;
+
+      const tailX = m.x - Math.cos(m.angle) * m.len;
+      const tailY = m.y - Math.sin(m.angle) * m.len;
+
+      const grad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
+      grad.addColorStop(0, `rgba(${brassRgb}, 0)`);
+      grad.addColorStop(1, `rgba(${brassRgb}, ${Math.max(0, m.alpha)})`);
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(m.x, m.y);
+      ctx.stroke();
+
+      if (m.alpha <= 0 || m.x > w + 120 || m.y > h + 120) {
+        meteors.splice(i, 1);
+      }
+    }
+
+    // 3. Expanding Canvas Click Ripples
+    for (let i = canvasRipples.length - 1; i >= 0; i--) {
+      const rp = canvasRipples[i];
+      rp.r += 3.8;
+      rp.alpha *= 0.94;
+      ctx.strokeStyle = `rgba(${brassRgb}, ${rp.alpha})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.stroke();
+      if (rp.r >= rp.maxR || rp.alpha < 0.03) canvasRipples.splice(i, 1);
+    }
+
+    // 4. Floating Champagne Bokeh & Pewter Dust + Connections
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.phase += 0.024;
+
+      if (mouse.active) {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 120 && dist > 1) {
+          p.vx += (dx / dist) * 0.05;
+          p.vy += (dy / dist) * 0.05;
+        }
       }
 
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const dist = Math.hypot(n.x - m.x, n.y - m.y);
-        if (dist < 140) {
-          ctx.strokeStyle = `rgba(${rgb}, ${(isLight ? 0.1 : 0.17) * (1 - dist / 140)})`;
-          ctx.lineWidth = 0.8;
+      const spd = Math.hypot(p.vx, p.vy);
+      if (spd > 1.0) { p.vx *= 0.96; p.vy *= 0.96; }
+
+      p.x += p.vx;
+      p.y += p.vy - scrollVelocity * 0.025;
+
+      if (p.x < -12) p.x = w + 12;
+      if (p.x > w + 12) p.x = -12;
+      if (p.y < -12) p.y = h + 12;
+      if (p.y > h + 12) p.y = -12;
+
+      const twinkle = 0.45 + 0.5 * Math.sin(p.phase);
+      const rgb = p.isBrass ? brassRgb : slateRgb;
+
+      if (p.isBokeh) {
+        ctx.strokeStyle = `rgba(${rgb}, ${(isLight ? 0.22 : 0.38) * twinkle})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = `rgba(${rgb}, ${(isLight ? 0.38 : 0.72) * twinkle})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 125) {
+          ctx.strokeStyle = `rgba(${rgb}, ${(isLight ? 0.07 : 0.13) * (1 - d / 125)})`;
+          ctx.lineWidth = 0.65;
           ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(m.x, m.y);
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
           ctx.stroke();
         }
       }
     }
-    requestAnimationFrame(tick);
+
+    requestAnimationFrame(render);
   }
-  tick();
+  render();
 }
 
-// Dark / Light Executive Theme Switcher
+// Dark Charcoal / Light Linen Toggle
 function initThemeToggle() {
   const btn = document.getElementById("theme-toggle");
   const icon = document.getElementById("theme-icon");
-  const saved = localStorage.getItem("portfolio_theme");
+  const saved = localStorage.getItem("portfolio_atelier_theme");
 
   const applyTheme = (mode) => {
     document.body.classList.toggle("theme-light", mode === "light");
     document.body.classList.toggle("theme-dark", mode !== "light");
-    if (icon) icon.textContent = mode === "light" ? "🌙" : "☀️";
+    if (icon) icon.textContent = mode === "light" ? "◑" : "◐";
   };
 
   applyTheme(saved || "dark");
@@ -448,31 +528,48 @@ function initThemeToggle() {
     btn.addEventListener("click", () => {
       const isLight = document.body.classList.contains("theme-light");
       const next = isLight ? "dark" : "light";
-      localStorage.setItem("portfolio_theme", next);
+      localStorage.setItem("portfolio_atelier_theme", next);
       applyTheme(next);
-      showToast(next === "light" ? "Switched to Light Mode" : "Switched to Dark Mode");
+      showToast(next === "light" ? "English Linen Light Mode" : "Charcoal Black Dark Mode");
     });
   }
 }
 
-// Scroll Progress, Header Shadow & Scroll-to-Top
+// Scroll Progress, Sticky Header, Parallax Geometry, Scroll Velocity & Scroll-to-Top
 function initScrollControls() {
   const progress = document.getElementById("scroll-progress");
   const navbar = document.getElementById("navbar");
   const topBtn = document.getElementById("scroll-top-btn");
+  const geo1 = document.querySelector(".bg-geo-1");
+  const geo2 = document.querySelector(".bg-geo-2");
+  const geo3 = document.querySelector(".bg-geo-3");
+  const heroRight = document.querySelector(".hero-right");
+  const marqueeTrack = document.querySelector(".marquee-track");
+  let lastY = window.scrollY;
 
   window.addEventListener("scroll", () => {
     const y = window.scrollY;
+    scrollVelocity = y - lastY;
+    lastY = y;
+
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (progress) progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
-    if (navbar) navbar.classList.toggle("scrolled", y > 20);
+    if (navbar) navbar.classList.toggle("scrolled", y > 24);
     if (topBtn) topBtn.classList.toggle("show", y > 480);
+
+    if (geo1) geo1.style.transform = `rotate(${y * 0.05}deg) translateY(${y * 0.06}px)`;
+    if (geo2) geo2.style.transform = `rotate(${-y * 0.04}deg) translateY(${-y * 0.05}px)`;
+    if (geo3) geo3.style.transform = `rotate(${y * 0.03}deg) scale(${1 + Math.min(y * 0.00015, 0.25)})`;
+    if (heroRight && window.innerWidth > 1024 && y < 700) {
+      heroRight.style.translate = `0 ${y * 0.07}px`;
+    }
+    if (marqueeTrack) {
+      marqueeTrack.style.animationDuration = Math.abs(scrollVelocity) > 4 ? "18s" : "38s";
+    }
   }, { passive: true });
 
   if (topBtn) {
-    topBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 }
 
@@ -490,22 +587,20 @@ function initMobileDrawer() {
   };
 
   btn.addEventListener("click", () => setOpen(!drawer.classList.contains("open")));
-  drawer.querySelectorAll("a, button").forEach(el => {
-    el.addEventListener("click", () => setOpen(false));
-  });
+  drawer.querySelectorAll("a, button").forEach(el => el.addEventListener("click", () => setOpen(false)));
 }
 
-// Kinetic Blur-Swap Hero Headline
+// Kinetic Serif Headline Rotator
 function initKineticHeadline() {
   const el = document.getElementById("kinetic-headline");
   if (!el) return;
 
   const phrases = [
-    "Custom Web Apps",
+    "Bespoke Web Apps",
     "Client Websites",
     ".NET Automations",
     "Waysup Connect",
-    "WPF Desktop Tools",
+    "WPF Desktop Suites",
     "Angular Platforms"
   ];
   let idx = 0;
@@ -516,11 +611,29 @@ function initKineticHeadline() {
       idx = (idx + 1) % phrases.length;
       el.textContent = phrases[idx];
       el.classList.remove("swapping");
-    }, 380);
-  }, 2600);
+    }, 360);
+  }, 2700);
 }
 
-// Subtle 3D Tilt on Profile Card
+// Magnetic Button Micro-Motion
+function initMagneticButtons() {
+  if (window.matchMedia("(hover: none)").matches) return;
+  document.querySelectorAll(".btn-brass, .btn-outline").forEach(btn => {
+    if (btn.dataset.magBound) return;
+    btn.dataset.magBound = "1";
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.16;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.16;
+      btn.style.transform = `translate(${dx}px, ${dy}px) scale(1.02)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
+
+// Atelier Profile Card 3D Tilt & Image Fallback
 function initProfileCardTilt() {
   const card = document.getElementById("profile-tilt-card");
   const img = document.getElementById("profile-photo");
@@ -540,7 +653,7 @@ function initProfileCardTilt() {
     const rx = ((e.clientY - r.top) / r.height - 0.5) * -9;
     const ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
     card.style.animation = "none";
-    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
   });
 
   card.addEventListener("mouseleave", () => {
@@ -574,17 +687,17 @@ async function loadPortfolioData() {
   renderProjects();
 }
 
-// Render Profile, Animated Metrics & Contact Details
+// Render Profile, Metrics & Contact Info
 function renderProfile() {
   const p = currentPortfolioData.profile || FALLBACK_DATA.profile;
-  const setText = (id, v) => {
+  const setText = (id, val) => {
     const el = document.getElementById(id);
-    if (el && v) el.textContent = v;
+    if (el && val) el.textContent = val;
   };
 
   setText("nav-brand-name", p.name);
   setText("card-name", p.name);
-  setText("card-location", p.location);
+  setText("card-location", `Waysup India PVT LTD • ${p.location}`);
   setText("footer-name", p.name);
   setText("footer-year", String(new Date().getFullYear()));
   setText("hero-summary", p.summary);
@@ -630,7 +743,7 @@ function animateMetricNumbers() {
         clearInterval(timer);
       }
       el.textContent = `${current}${suffix}`;
-    }, 28);
+    }, 30);
   });
 }
 
@@ -641,9 +754,10 @@ function renderServices() {
 
   const services = currentPortfolioData.services || FALLBACK_DATA.services;
   container.innerHTML = services.map((srv, idx) => `
-    <div class="spotlight-card service-card blur-reveal" style="transition-delay: ${idx * 0.06}s">
+    <div class="spotlight-card service-card mask-reveal" style="transition-delay: ${idx * 0.08}s">
       <div>
         <div class="service-top">
+          <span class="service-num">0${idx + 1}</span>
           <span class="service-badge">${srv.badge}</span>
         </div>
         <h3 class="service-title">${srv.title}</h3>
@@ -652,8 +766,8 @@ function renderServices() {
           ${(srv.deliverables || []).map(d => `<li>${d}</li>`).join("")}
         </ul>
       </div>
-      <a href="#contact" class="service-cta-link" onclick="prefillInquiry('${srv.title.replace(/'/g, "\\'")}')">
-        <span>Request Quote</span>
+      <a href="#contact" class="service-cta" onclick="prefillInquiry('${srv.title.replace(/'/g, "\\'")}')">
+        <span>Commission Project</span>
         <span>→</span>
       </a>
     </div>
@@ -661,12 +775,36 @@ function renderServices() {
 }
 
 window.prefillInquiry = function(serviceTitle) {
-  const subjectInput = document.getElementById("contact-subject");
-  if (subjectInput) {
-    subjectInput.value = `Freelance Inquiry: ${serviceTitle}`;
-    setTimeout(() => subjectInput.focus(), 450);
+  const subj = document.getElementById("contact-subject");
+  if (subj) {
+    subj.value = `Freelance Inquiry: ${serviceTitle}`;
+    setTimeout(() => subj.focus(), 450);
   }
 };
+
+// Animated Skill Bar + Counter
+function animateSkillCard(card) {
+  const bar = card.querySelector(".skill-fill");
+  const pct = card.querySelector(".skill-pct");
+  if (!bar) return;
+
+  const target = parseInt(bar.getAttribute("data-level") || "0", 10);
+  setTimeout(() => { bar.style.width = `${target}%`; }, 100);
+
+  if (pct && !pct.dataset.counted) {
+    pct.dataset.counted = "1";
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(target / 26));
+    const timer = setInterval(() => {
+      cur += step;
+      if (cur >= target) {
+        cur = target;
+        clearInterval(timer);
+      }
+      pct.textContent = `${cur}%`;
+    }, 28);
+  }
+}
 
 // Render Skills
 function renderSkills(animateInstant = false) {
@@ -682,11 +820,11 @@ function renderSkills(animateInstant = false) {
       );
 
   container.innerHTML = filtered.map((skill, idx) => `
-    <div class="spotlight-card skill-card ${animateInstant ? "filter-pop" : "blur-reveal"}" style="${animateInstant ? `animation-delay: ${idx * 0.06}s` : `transition-delay: ${idx * 0.07}s`}">
+    <div class="spotlight-card skill-card ${animateInstant ? "filter-pop" : "mask-reveal"}" style="${animateInstant ? `animation-delay: ${idx * 0.06}s` : `transition-delay: ${idx * 0.08}s`}">
       <div>
         <div class="skill-head">
           <h3 class="skill-name">${skill.name}</h3>
-          <span class="skill-pct">${skill.level}%</span>
+          <span class="skill-pct">0%</span>
         </div>
         <div class="skill-track">
           <div class="skill-fill" data-level="${skill.level}"></div>
@@ -700,57 +838,47 @@ function renderSkills(animateInstant = false) {
   `).join("");
 
   if (animateInstant) {
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        container.querySelectorAll(".skill-fill").forEach(bar => {
-          bar.style.width = `${bar.getAttribute("data-level") || 0}%`;
-        });
-      }, 80);
-    });
+    requestAnimationFrame(() => container.querySelectorAll(".skill-card").forEach(animateSkillCard));
   } else {
-    observeBlurElements();
+    observeMaskElements();
   }
 }
 
 function initSkillFilters() {
-  const tabs = document.querySelectorAll(".filter-tab");
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      tabs.forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      activeSkillCategory = tab.getAttribute("data-category") || "All";
+  const btns = document.querySelectorAll(".filter-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeSkillCategory = btn.getAttribute("data-category") || "All";
       renderSkills(true);
     });
   });
 }
 
-// Render Single Experience (Waysup India PVT LTD)
+// Render Experience Dossier (Waysup India PVT LTD)
 function renderExperience() {
   const container = document.getElementById("experience-timeline");
   if (!container) return;
 
   const exps = currentPortfolioData.experience || [];
   container.innerHTML = exps.map(exp => `
-    <div class="spotlight-card exp-card blur-reveal">
-      <div class="exp-header">
-        <div>
-          <h3 class="exp-title">${exp.title}</h3>
-          <div>
-            <span class="exp-company">${exp.company}</span>
-            <span class="exp-loc"> • ${exp.location}</span>
-          </div>
+    <div class="spotlight-card dossier-card mask-reveal">
+      <div class="dossier-left">
+        <span class="dossier-period">${exp.period}</span>
+        <h3 class="dossier-company">${exp.company}</h3>
+        <div class="dossier-loc">${exp.location}</div>
+        <div class="dossier-role">${exp.title}</div>
+        <div class="tags-wrap">
+          ${(exp.technologies || []).map(t => `<span class="tag-chip">${t}</span>`).join("")}
         </div>
-        <span class="exp-date">${exp.period}</span>
       </div>
 
-      <p class="exp-summary">${exp.summary}</p>
-
-      <div class="exp-grid">
-        ${(exp.achievements || []).map(ach => `<div class="exp-bullet">${ach}</div>`).join("")}
-      </div>
-
-      <div class="tags-wrap">
-        ${(exp.technologies || []).map(t => `<span class="tag-chip">${t}</span>`).join("")}
+      <div>
+        <p class="dossier-summary">${exp.summary}</p>
+        <div class="dossier-bullets">
+          ${(exp.achievements || []).map(ach => `<div class="dossier-bullet">${ach}</div>`).join("")}
+        </div>
       </div>
     </div>
   `).join("");
@@ -770,13 +898,17 @@ function renderProjects(animateInstant = false) {
       );
 
   container.innerHTML = filtered.map((proj, idx) => {
-    const flowStr = (proj.flowNodes || []).join(" → ");
+    const nodes = proj.flowNodes || [];
+    const flowHtml = nodes.map((n, i) =>
+      `<span class="flow-pill">${n}</span>${i < nodes.length - 1 ? '<span class="flow-sep">→</span>' : ""}`
+    ).join("");
+
     return `
-      <article class="spotlight-card project-card ${animateInstant ? "filter-pop" : "blur-reveal"}" style="${animateInstant ? `animation-delay: ${idx * 0.06}s` : `transition-delay: ${idx * 0.07}s`}">
+      <article class="spotlight-card project-card ${animateInstant ? "filter-pop" : "mask-reveal"}" style="${animateInstant ? `animation-delay: ${idx * 0.06}s` : `transition-delay: ${idx * 0.08}s`}">
         <div>
-          <div class="project-meta">
+          <div class="project-top">
             <span class="project-cat">${proj.category}</span>
-            <span class="project-flow">${flowStr}</span>
+            <div class="project-flow">${flowHtml}</div>
           </div>
 
           <h3 class="project-title">${proj.title}</h3>
@@ -793,24 +925,25 @@ function renderProjects(animateInstant = false) {
 
         <div class="project-foot">
           <span class="project-outcome">${proj.metrics}</span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openProjectModal('${proj.id}')">
-            Details →
+          <button type="button" class="btn btn-outline btn-sm" onclick="openProjectModal('${proj.id}')">
+            Case Study →
           </button>
         </div>
       </article>
     `;
   }).join("");
 
-  if (!animateInstant) observeBlurElements();
+  if (!animateInstant) observeMaskElements();
+  initMagneticButtons();
 }
 
 function initProjectFilters() {
-  const tabs = document.querySelectorAll(".proj-tab");
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      tabs.forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      activeProjectCategory = tab.getAttribute("data-proj-cat") || "All";
+  const btns = document.querySelectorAll(".proj-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeProjectCategory = btn.getAttribute("data-proj-cat") || "All";
       renderProjects(true);
     });
   });
@@ -823,22 +956,22 @@ window.openProjectModal = function(projectId) {
 
   const body = document.getElementById("modal-project-content");
   body.innerHTML = `
-    <h2 style="font-size: 1.4rem; color: var(--text-strong); margin-bottom: 0.3rem;">${proj.title}</h2>
-    <p style="color: var(--accent); font-size: 0.92rem; margin-bottom: 1.15rem; font-weight: 500;">${proj.tagline}</p>
+    <h2 style="font-size: 1.45rem; color: var(--text-strong); margin-bottom: 0.25rem;">${proj.title}</h2>
+    <p style="font-family: var(--font-serif); font-style: italic; color: var(--brass-bright); font-size: 1.12rem; margin-bottom: 1.15rem;">${proj.tagline}</p>
 
-    <div style="padding: 1rem; border-radius: 10px; background: var(--bg-pill); border: 1px solid var(--border-hairline); margin-bottom: 0.9rem;">
-      <strong style="display:block; color: var(--text-strong); margin-bottom: 0.25rem;">Challenge</strong>
+    <div style="padding: 1rem; border-radius: 8px; background: var(--bg-pill); border: 1px solid var(--border-hairline); margin-bottom: 0.9rem;">
+      <strong style="display:block; color: var(--text-strong); margin-bottom: 0.25rem;">Requirement</strong>
       <p style="color: var(--text-muted); font-size: 0.92rem;">${proj.problem}</p>
     </div>
 
-    <div style="padding: 1rem; border-radius: 10px; background: var(--bg-pill); border: 1px solid var(--border-hairline); margin-bottom: 1rem;">
-      <strong style="display:block; color: var(--text-strong); margin-bottom: 0.25rem;">Solution</strong>
+    <div style="padding: 1rem; border-radius: 8px; background: var(--bg-pill); border: 1px solid var(--border-hairline); margin-bottom: 1rem;">
+      <strong style="display:block; color: var(--text-strong); margin-bottom: 0.25rem;">Architecture &amp; Solution</strong>
       <p style="color: var(--text-muted); font-size: 0.92rem;">${proj.solution}</p>
     </div>
 
     ${proj.highlights && proj.highlights.length ? `
       <div style="margin-bottom: 1rem;">
-        <strong style="display:block; color: var(--text-strong); margin-bottom: 0.45rem;">Key Modules</strong>
+        <strong style="display:block; color: var(--text-strong); margin-bottom: 0.45rem;">Modules Delivered</strong>
         <ul style="padding-left: 1.2rem; color: var(--text-muted); font-size: 0.9rem;">
           ${proj.highlights.map(h => `<li style="margin-bottom: 0.3rem;">${h}</li>`).join("")}
         </ul>
@@ -852,7 +985,7 @@ window.openProjectModal = function(projectId) {
       </div>
     </div>
 
-    <div style="padding: 0.9rem 1rem; border-radius: 10px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.28); color: var(--emerald); font-weight: 600;">
+    <div style="padding: 0.9rem 1rem; border-radius: 8px; background: var(--brass-soft); border: 1px solid var(--brass); color: var(--brass-bright); font-weight: 600;">
       Outcome: ${proj.metrics}
     </div>
   `;
@@ -938,17 +1071,17 @@ function populateResume() {
   body.innerHTML = `
     <div style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 1rem; margin-bottom: 1.15rem;">
       <h1 style="font-size: 1.65rem; color: var(--text-strong);">${p.name}</h1>
-      <div style="color: var(--accent); font-weight: 600; margin: 0.2rem 0 0.4rem;">${p.title}</div>
+      <div style="color: var(--brass-bright); font-weight: 600; margin: 0.2rem 0 0.4rem;">${p.title}</div>
       <div style="color: var(--text-muted); font-size: 0.86rem;">📍 ${p.location} • ✉️ ${p.email} • 📞 ${p.phone}</div>
     </div>
 
     <div style="margin-bottom: 1.15rem;">
-      <h4 style="color: var(--text-strong); margin-bottom: 0.35rem;">Summary</h4>
+      <h4 style="color: var(--text-strong); margin-bottom: 0.35rem;">Profile Summary</h4>
       <p style="color: var(--text-muted); font-size: 0.92rem;">${p.summary}</p>
     </div>
 
     <div style="margin-bottom: 1.15rem;">
-      <h4 style="color: var(--text-strong); margin-bottom: 0.45rem;">Freelance Capabilities</h4>
+      <h4 style="color: var(--text-strong); margin-bottom: 0.45rem;">Freelance Services</h4>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem;">
         ${services.map(sv => `
           <div style="padding: 0.65rem 0.8rem; border-radius: 8px; background: var(--bg-pill); border: 1px solid var(--border-hairline);">
@@ -977,7 +1110,7 @@ function populateResume() {
         <div>
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-weight:700; color:var(--text-strong);">
             <span>${e.title} — ${e.company} (${e.location})</span>
-            <span style="color:var(--accent);">${e.period}</span>
+            <span style="color:var(--brass-bright);">${e.period}</span>
           </div>
           <ul style="padding-left: 1.15rem; color: var(--text-muted); font-size: 0.86rem; margin-top: 0.4rem;">
             ${(e.achievements || []).map(a => `<li style="margin-bottom: 0.25rem;">${a}</li>`).join("")}
@@ -987,7 +1120,7 @@ function populateResume() {
     </div>
 
     <div>
-      <h4 style="color: var(--text-strong); margin-bottom: 0.4rem;">Key Projects</h4>
+      <h4 style="color: var(--text-strong); margin-bottom: 0.4rem;">Selected Projects</h4>
       ${projects.map(pr => `
         <div style="margin-bottom: 0.55rem;">
           <strong style="color: var(--text-strong); font-size: 0.9rem;">${pr.title}</strong>
@@ -998,53 +1131,69 @@ function populateResume() {
   `;
 }
 
-// Blur Reveal Observer + Scroll-Triggered Skill Bar Fill
-function initBlurReveal() {
+// Mask Reveal Observer + Skill Bar Animation
+function initMaskReveal() {
   revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        entry.target.querySelectorAll(".skill-fill").forEach(bar => {
-          setTimeout(() => {
-            bar.style.width = `${bar.getAttribute("data-level") || 0}%`;
-          }, 120);
-        });
+        if (entry.target.classList.contains("skill-card")) {
+          animateSkillCard(entry.target);
+        } else {
+          entry.target.querySelectorAll(".skill-card").forEach(animateSkillCard);
+        }
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+  }, { threshold: 0.06, rootMargin: "0px 0px -15px 0px" });
 
-  observeBlurElements();
+  observeMaskElements();
 }
 
-function observeBlurElements() {
+function observeMaskElements() {
   if (!revealObserver) return;
-  document.querySelectorAll(".blur-reveal:not(.visible)").forEach(el => {
-    revealObserver.observe(el);
-  });
+  document.querySelectorAll(".mask-reveal:not(.visible)").forEach(el => revealObserver.observe(el));
 }
 
-// Spotlight Mouse Tracking
+// Spotlight Mouse Tracking + Subtle 3D Card Tilt
 function initSpotlightCards() {
   if (window.matchMedia("(hover: none)").matches) return;
   document.addEventListener("mousemove", (e) => {
     document.querySelectorAll(".spotlight-card").forEach(card => {
       const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+
+      if (x >= 0 && x <= r.width && y >= 0 && y <= r.height) {
+        const rx = ((y / r.height) - 0.5) * -3.5;
+        const ry = ((x / r.width) - 0.5) * 3.5;
+        card.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+      } else if (card.style.transform) {
+        card.style.transform = "";
+      }
     });
   }, { passive: true });
 }
 
-// Copy Buttons + Toast
+// Copy Buttons + Animated Feedback + Toast
 function initCopyButtons() {
-  document.querySelectorAll(".copy-chip").forEach(btn => {
+  document.querySelectorAll(".copy-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-copy-target");
       const target = id ? document.getElementById(id) : null;
       if (!target || !navigator.clipboard) return;
       const val = target.textContent.trim();
-      navigator.clipboard.writeText(val).then(() => showToast(`Copied: ${val}`));
+      navigator.clipboard.writeText(val).then(() => {
+        btn.textContent = "✓ Copied";
+        btn.classList.add("copied");
+        showToast(`Copied: ${val}`);
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1800);
+      });
     });
   });
 }
@@ -1056,18 +1205,16 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
 }
 
 // Contact Form
 function initContactForm() {
   const form = document.getElementById("contact-form");
   const alertEl = document.getElementById("contact-alert");
-  const startFreelanceBtn = document.getElementById("btn-start-freelance");
-  const hireNavBtn = document.getElementById("btn-hire-nav");
-  const mobileHireBtn = document.getElementById("btn-mobile-hire");
 
-  [startFreelanceBtn, hireNavBtn, mobileHireBtn].forEach(btn => {
+  ["btn-start-freelance", "btn-hire-nav", "btn-mobile-hire"].forEach(id => {
+    const btn = document.getElementById(id);
     if (btn) {
       btn.addEventListener("click", () => {
         const subj = document.getElementById("contact-subject");
@@ -1085,34 +1232,32 @@ function initContactForm() {
     const subject = document.getElementById("contact-subject").value || "Portfolio Inquiry";
     const message = document.getElementById("contact-message").value;
 
-    const targetEmail = (currentPortfolioData.profile && currentPortfolioData.profile.email) || "developer.dotnet@example.com";
+    const targetEmail = (currentPortfolioData.profile && currentPortfolioData.profile.email) || "vishalchauhan0812@gmail.com";
     const mailto = `mailto:${targetEmail}?subject=${encodeURIComponent(subject + " - " + name)}&body=${encodeURIComponent("Sender: " + name + " (" + email + ")\n\n" + message)}`;
 
     alertEl.style.display = "block";
     alertEl.innerHTML = `✓ Opening email client to send inquiry to <strong>${targetEmail}</strong>...`;
     showToast("Opening email client...");
 
-    setTimeout(() => {
-      window.location.href = mailto;
-    }, 450);
+    setTimeout(() => { window.location.href = mailto; }, 450);
   });
 }
 
-// Active Navigation Highlight on Scroll
+// Sync Top Nav & Vertical Section Rail on Scroll
 function initNavigation() {
-  const links = document.querySelectorAll(".nav-list a");
+  const navLinks = document.querySelectorAll(".nav-list a");
+  const railDots = document.querySelectorAll(".rail-dot");
   const sections = document.querySelectorAll("section[id]");
 
   window.addEventListener("scroll", () => {
     let current = "hero";
     sections.forEach(sec => {
-      if (window.scrollY >= sec.offsetTop - 160) {
+      if (window.scrollY >= sec.offsetTop - 180) {
         current = sec.getAttribute("id");
       }
     });
 
-    links.forEach(a => {
-      a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
-    });
+    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+    railDots.forEach(d => d.classList.toggle("active", d.getAttribute("href") === `#${current}`));
   }, { passive: true });
 }

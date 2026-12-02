@@ -117,7 +117,7 @@ namespace PersonalPortfolio.Web.Services
                     Title = "Software Engineer (.NET | Angular | WPF | SQL Server)",
                     YearsOfExperience = 4,
                     Tagline = "Building reliable WPF desktop applications, modern Angular web interfaces, scalable .NET APIs, and optimized SQL Server databases.",
-                    Email = "developer.dotnet@example.com",
+                    Email = "vishalchauhan0812@gmail.com",
                     Phone = "+91 9725095241",
                     Location = "Vadodara, Gujarat, India"
                 }

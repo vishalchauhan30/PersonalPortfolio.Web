@@ -3,77 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vishal Chauhan | Software Engineer &amp; Freelance Web Developer</title>
-  <meta name="description" content="Vishal Chauhan — Software Engineer at Waysup India PVT LTD (Vadodara, Gujarat) and Freelance Web Developer building custom web applications, client websites, .NET & Sage automations, Angular apps, WPF software, and SQL Server solutions.">
+  <title>Vishal Chauhan — Software Engineer &amp; Freelance Web Architect</title>
+  <meta name="description" content="Vishal Chauhan — Software Engineer at Waysup India PVT LTD (Vadodara, Gujarat) &amp; Freelance Web Developer specializing in .NET, Angular, WPF, SQL Server, Waysup Connect, and API-to-Sage automations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
 </head>
 <body class="theme-dark">
 
-  <!-- Top Scroll Progress -->
+  <!-- Editorial Preloader Curtain -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-content">
+      <div class="preloader-kicker">Portfolio • Est. 2022</div>
+      <div class="preloader-name">Vishal <em>Chauhan</em></div>
+      <div class="preloader-line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
   <div id="scroll-progress" class="scroll-progress"></div>
 
-  <!-- Toast Feedback -->
+  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Custom Cursor -->
+  <!-- Bespoke Cursor -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
-  <!-- Gradient Mesh Background -->
-  <div class="mesh-bg" aria-hidden="true">
-    <div class="mesh-blob mesh-blob-1"></div>
-    <div class="mesh-blob mesh-blob-2"></div>
-    <div class="mesh-blob mesh-blob-3"></div>
-  </div>
-
-  <!-- Subtle Architectural Ambient Spotlight & Interactive Network -->
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="ambient-beam"></div>
-    <div class="ambient-beam ambient-beam-2"></div>
-    <div class="ambient-grid"></div>
+  <!-- Multi-Layer Animated Atelier Background -->
+  <div class="atelier-bg" aria-hidden="true">
+    <div class="bg-vignette"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-diagonal-beam"></div>
+    <svg class="bg-geo bg-geo-1" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="180" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 8"/>
+      <circle cx="200" cy="200" r="130" stroke="currentColor" stroke-width="0.5"/>
+    </svg>
+    <svg class="bg-geo bg-geo-2" viewBox="0 0 400 400" fill="none">
+      <rect x="60" y="60" width="280" height="280" stroke="currentColor" stroke-width="0.5" stroke-dasharray="6 10"/>
+      <circle cx="200" cy="200" r="110" stroke="currentColor" stroke-width="0.6"/>
+    </svg>
+    <svg class="bg-geo bg-geo-3" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="170" stroke="currentColor" stroke-width="0.45" stroke-dasharray="2 12"/>
+      <polygon points="200,40 340,280 60,280" stroke="currentColor" stroke-width="0.4" stroke-dasharray="5 9"/>
+    </svg>
+    <div class="bg-scanline"></div>
+    <div class="bg-scanline bg-scanline-v"></div>
+    <div class="bg-grain"></div>
     <canvas id="bg-canvas"></canvas>
   </div>
 
-  <!-- Sticky Architectural Navbar -->
+  <!-- Right-Side Vertical Section Progress Rail (Desktop) -->
+  <aside class="section-rail" id="section-rail" aria-label="Section Indicator">
+    <a href="#hero" class="rail-dot active" data-label="Overview"><span></span></a>
+    <a href="#services" class="rail-dot" data-label="Freelance"><span></span></a>
+    <a href="#skills" class="rail-dot" data-label="Expertise"><span></span></a>
+    <a href="#experience" class="rail-dot" data-label="Experience"><span></span></a>
+    <a href="#projects" class="rail-dot" data-label="Selected Work"><span></span></a>
+    <a href="#contact" class="rail-dot" data-label="Contact"><span></span></a>
+  </aside>
+
+  <!-- Minimalist Top Atelier Header -->
   <header class="site-header" id="navbar">
     <div class="container header-inner">
       <a href="#hero" class="brand">
-        <span class="brand-mark">VC</span>
-        <span class="brand-meta">
+        <span class="brand-monogram">V.C</span>
+        <span class="brand-text">
           <strong id="nav-brand-name">Vishal Chauhan</strong>
-          <small>Software Engineer &amp; Freelancer</small>
+          <small>Vadodara, India</small>
         </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <ul class="nav-list" id="nav-links">
-          <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#services">Freelance</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#hero" class="active"><span>01</span> Overview</a></li>
+          <li><a href="#services"><span>02</span> Freelance</a></li>
+          <li><a href="#skills"><span>03</span> Craft</a></li>
+          <li><a href="#experience"><span>04</span> Experience</a></li>
+          <li><a href="#projects"><span>05</span> Work</a></li>
+          <li><a href="#contact"><span>06</span> Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
-          <span id="theme-icon">☀️</span>
+        <button type="button" id="theme-toggle" class="icon-btn" title="Switch Dark / Light Aesthetic" aria-label="Toggle Theme">
+          <span id="theme-icon">◐</span>
         </button>
 
-        <button type="button" id="btn-view-resume" class="btn btn-secondary btn-sm">
+        <button type="button" id="btn-view-resume" class="btn btn-outline btn-sm">
           Resume
         </button>
 
-        <a href="#contact" class="btn btn-primary btn-sm hide-xs" id="btn-hire-nav">
-          Hire Me
+        <a href="#contact" class="btn btn-brass btn-sm hide-xs" id="btn-hire-nav">
+          Commission
         </a>
 
-        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -81,197 +111,200 @@
       </div>
     </div>
 
-    <!-- Responsive Mobile Drawer -->
+    <!-- Mobile Full-Width Slide Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-      <a href="#hero" class="mobile-nav-item">Home</a>
-      <a href="#services" class="mobile-nav-item">Freelance Services</a>
-      <a href="#skills" class="mobile-nav-item">Skills</a>
-      <a href="#experience" class="mobile-nav-item">Experience</a>
-      <a href="#projects" class="mobile-nav-item">Projects</a>
-      <a href="#contact" class="mobile-nav-item">Contact</a>
+      <a href="#hero" class="mobile-nav-item"><span>01</span> Overview</a>
+      <a href="#services" class="mobile-nav-item"><span>02</span> Freelance Services</a>
+      <a href="#skills" class="mobile-nav-item"><span>03</span> Core Craft</a>
+      <a href="#experience" class="mobile-nav-item"><span>04</span> Experience</a>
+      <a href="#projects" class="mobile-nav-item"><span>05</span> Selected Work</a>
+      <a href="#contact" class="mobile-nav-item"><span>06</span> Contact</a>
       <div class="mobile-drawer-footer">
-        <button type="button" id="btn-mobile-resume" class="btn btn-secondary btn-sm" style="flex:1;">View Resume</button>
-        <a href="#contact" class="btn btn-primary btn-sm" id="btn-mobile-hire" style="flex:1;">Start Project</a>
+        <button type="button" id="btn-mobile-resume" class="btn btn-outline btn-sm" style="flex:1;">Resume</button>
+        <a href="#contact" class="btn btn-brass btn-sm" id="btn-mobile-hire" style="flex:1;">Start Project</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Editorial Split Hero -->
     <section id="hero" class="hero-section">
       <div class="container">
         <div class="hero-grid">
-          <!-- Left Editorial Column -->
-          <div class="hero-copy">
-            <div class="availability-pill anim-enter" style="--delay: 0.05s">
-              <span class="status-dot"></span>
+          <!-- Left Editorial Typography -->
+          <div class="hero-left">
+            <div class="hero-badge hero-reveal" style="--d: 0.1s">
+              <span class="sage-dot"></span>
               <span>Available for Freelance Web Apps &amp; Client Websites</span>
             </div>
 
-            <h1 class="hero-title anim-enter" style="--delay: 0.14s">
-              <span class="hero-kicker">Vishal Chauhan — Software Engineer</span>
-              <span class="hero-headline">
-                Crafting <span class="accent-text" id="kinetic-headline">Custom Web Apps</span>
-                <br>with Precision &amp; Speed.
+            <h1 class="hero-title hero-reveal" style="--d: 0.2s">
+              <span class="hero-eyebrow">Vishal Chauhan — Software Engineer</span>
+              <span class="hero-display">
+                Engineering <em class="serif-italic" id="kinetic-headline">Bespoke Web Apps</em>
+                <br>with Refined Precision.
               </span>
             </h1>
 
-            <p class="hero-summary anim-enter" style="--delay: 0.24s" id="hero-summary">
-              Software Engineer at Waysup India PVT LTD (Vadodara, Gujarat) and Freelance Web Developer. Specialized in .NET, Angular, WPF, and SQL Server — delivering Waysup Connect, API-to-Sage automations, and custom websites &amp; web apps for clients.
+            <div class="hero-rule hero-reveal" style="--d: 0.3s"></div>
+
+            <p class="hero-summary hero-reveal" style="--d: 0.36s" id="hero-summary">
+              Software Engineer at Waysup India PVT LTD (Vadodara, Gujarat) and Freelance Web Developer. Crafting modern Angular web platforms, WPF desktop applications, .NET &amp; Sage API automations, SQL Server pipelines, and custom websites for clients.
             </p>
 
-            <div class="hero-cta anim-enter" style="--delay: 0.34s">
-              <a href="#contact" class="btn btn-primary" id="btn-start-freelance">
+            <div class="hero-actions hero-reveal" style="--d: 0.44s">
+              <a href="#contact" class="btn btn-brass" id="btn-start-freelance">
                 <span>Start a Freelance Project</span>
                 <span class="btn-arrow">→</span>
               </a>
-              <a href="#projects" class="btn btn-secondary">
-                <span>Explore Work</span>
+              <a href="#projects" class="btn btn-outline">
+                <span>Explore Selected Work</span>
               </a>
               <button type="button" id="btn-hero-resume" class="btn btn-ghost">
-                <span>View Resume</span>
+                <span>Curriculum Vitae</span>
               </button>
             </div>
           </div>
 
-          <!-- Right Compact Executive Profile Showcase Card -->
-          <div class="hero-profile-wrap anim-enter" style="--delay: 0.22s">
-            <div class="profile-card" id="profile-tilt-card">
-              <div class="profile-beam" aria-hidden="true"></div>
-              <div class="profile-photo-wrap">
-                <div class="profile-photo-ring">
-                  <div class="profile-photo-box">
-                    <img
-                      id="profile-photo"
-                      src="images/profile.jpg"
-                      alt="Vishal Chauhan"
-                      class="profile-photo"
-                    >
-                    <div class="profile-fallback" id="profile-fallback">VC</div>
-                  </div>
-                </div>
-                <div class="photo-status-pill">
-                  <span class="status-dot"></span>
-                  <span>Waysup India PVT LTD • Freelancer</span>
+          <!-- Right Compact Monolith Studio Card -->
+          <div class="hero-right hero-reveal" style="--d: 0.28s">
+            <div class="atelier-card" id="profile-tilt-card">
+              <div class="corner-bracket tl"></div>
+              <div class="corner-bracket tr"></div>
+              <div class="corner-bracket bl"></div>
+              <div class="corner-bracket br"></div>
+
+              <div class="atelier-card-top">
+                <span class="mono-tag">PROFILE // 01</span>
+                <span class="exp-pill">4+ YRS EXP</span>
+              </div>
+
+              <div class="portrait-stage">
+                <div class="portrait-halo"></div>
+                <div class="portrait-frame">
+                  <img
+                    id="profile-photo"
+                    src="images/profile.jpg"
+                    alt="Vishal Chauhan"
+                    class="profile-photo"
+                  >
+                  <div class="profile-fallback" id="profile-fallback">VC</div>
                 </div>
               </div>
 
-              <div class="profile-card-body">
-                <div class="profile-card-head">
-                  <div>
-                    <div class="profile-card-name" id="card-name">Vishal Chauhan</div>
-                    <div class="profile-card-loc" id="card-location">Vadodara, Gujarat, India</div>
-                  </div>
-                  <span class="exp-tag">4+ Years</span>
-                </div>
+              <div class="atelier-meta">
+                <h2 id="card-name">Vishal Chauhan</h2>
+                <p id="card-location">Waysup India PVT LTD • Vadodara, Gujarat</p>
+              </div>
 
-                <div class="profile-stack-row">
-                  <span class="stack-pill">.NET / C#</span>
-                  <span class="stack-pill">Angular</span>
-                  <span class="stack-pill">WPF</span>
-                  <span class="stack-pill">SQL Server</span>
-                </div>
+              <div class="atelier-stack">
+                <span>.NET / C#</span>
+                <span>Angular</span>
+                <span>WPF</span>
+                <span>SQL Server</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Bento Metrics Strip -->
-        <div class="metrics-strip anim-enter" style="--delay: 0.44s" id="metrics-container">
+        <!-- Architectural Metrics Ledger -->
+        <div class="metrics-ledger hero-reveal" style="--d: 0.54s" id="metrics-container">
           <!-- Populated dynamically -->
         </div>
       </div>
 
-      <!-- Subtle Architectural Capability Ribbon -->
-      <div class="ticker-bar" aria-label="Specializations">
-        <div class="ticker-track">
-          <div class="ticker-group">
-            <span>Custom Web Applications</span><i>•</i>
-            <span>Client &amp; Business Websites</span><i>•</i>
-            <span>Waysup Connect (Angular &amp; WPF)</span><i>•</i>
-            <span>API ↔ Sage Automation</span><i>•</i>
-            <span>CAMT.053 &amp; CAMT.054</span><i>•</i>
-            <span>PAIN.001 &amp; QR Scan</span><i>•</i>
-            <span>Mews • Monstock • AGI • CAP</span><i>•</i>
-            <span>Exchange Rate Sync</span><i>•</i>
-            <span>Multi-Format SQL Import</span><i>•</i>
+      <!-- Editorial Typographic Marquee -->
+      <div class="editorial-marquee" aria-label="Capabilities">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Custom Web Applications</span><i>◆</i>
+            <span>Client &amp; Business Websites</span><i>◆</i>
+            <span>Waysup Connect (Angular &amp; WPF)</span><i>◆</i>
+            <span>API ↔ Sage Automation</span><i>◆</i>
+            <span>CAMT.053 &amp; CAMT.054</span><i>◆</i>
+            <span>PAIN.001 &amp; QR Scan</span><i>◆</i>
+            <span>Mews • Monstock • AGI • CAP</span><i>◆</i>
+            <span>Exchange Rate Sync</span><i>◆</i>
+            <span>SQL Server Pipelines</span><i>◆</i>
           </div>
-          <div class="ticker-group" aria-hidden="true">
-            <span>Custom Web Applications</span><i>•</i>
-            <span>Client &amp; Business Websites</span><i>•</i>
-            <span>Waysup Connect (Angular &amp; WPF)</span><i>•</i>
-            <span>API ↔ Sage Automation</span><i>•</i>
-            <span>CAMT.053 &amp; CAMT.054</span><i>•</i>
-            <span>PAIN.001 &amp; QR Scan</span><i>•</i>
-            <span>Mews • Monstock • AGI • CAP</span><i>•</i>
-            <span>Exchange Rate Sync</span><i>•</i>
-            <span>Multi-Format SQL Import</span><i>•</i>
+          <div class="marquee-group" aria-hidden="true">
+            <span>Custom Web Applications</span><i>◆</i>
+            <span>Client &amp; Business Websites</span><i>◆</i>
+            <span>Waysup Connect (Angular &amp; WPF)</span><i>◆</i>
+            <span>API ↔ Sage Automation</span><i>◆</i>
+            <span>CAMT.053 &amp; CAMT.054</span><i>◆</i>
+            <span>PAIN.001 &amp; QR Scan</span><i>◆</i>
+            <span>Mews • Monstock • AGI • CAP</span><i>◆</i>
+            <span>Exchange Rate Sync</span><i>◆</i>
+            <span>SQL Server Pipelines</span><i>◆</i>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Freelance Services Section -->
-    <section id="services" class="section section-surface">
+    <section id="services" class="section section-tinted">
       <div class="container">
-        <div class="section-header blur-reveal">
-          <span class="section-label">Freelance &amp; Consulting</span>
-          <h2 class="section-title">Websites, Web Apps &amp; Custom Software</h2>
-          <p class="section-desc">
-            Alongside my full-time engineering role, I partner with businesses and clients as a freelancer to build modern websites, full-stack web applications, and automated business integrations.
+        <div class="section-head mask-reveal">
+          <div class="section-kicker">02 // Freelance Practice</div>
+          <h2 class="section-title">Websites, Web Apps &amp; <em>Bespoke Systems</em></h2>
+          <p class="section-subtitle">
+            Partnering with businesses and startups to design and engineer responsive client websites, full-stack web applications, and automated software integrations.
           </p>
+          <div class="section-rule"></div>
         </div>
 
-        <div class="services-bento" id="services-container">
+        <div class="services-grid" id="services-container">
           <!-- Populated dynamically -->
         </div>
 
-        <!-- 3-Step Freelance Delivery Workflow -->
-        <div class="process-strip blur-reveal">
-          <div class="process-step">
-            <span class="step-num">01</span>
-            <div>
-              <h4>Plan &amp; Design</h4>
-              <p>Understand your business goal, pages, and modern responsive UI layout.</p>
+        <!-- Animated 3-Step Delivery Process -->
+        <div class="process-ledger mask-reveal">
+          <div class="process-node">
+            <div class="node-num">01</div>
+            <div class="node-body">
+              <h4>Discovery &amp; Aesthetic Design</h4>
+              <p>Aligning on business goals, page architecture, and refined responsive UI.</p>
             </div>
           </div>
-          <div class="process-divider" aria-hidden="true"></div>
-          <div class="process-step">
-            <span class="step-num">02</span>
-            <div>
-              <h4>Develop &amp; Integrate</h4>
-              <p>Clean build using Angular, .NET, SQL Server, or custom web tech &amp; APIs.</p>
+          <div class="process-connector" aria-hidden="true"><span></span></div>
+          <div class="process-node">
+            <div class="node-num">02</div>
+            <div class="node-body">
+              <h4>Full-Stack Engineering</h4>
+              <p>Building with Angular, .NET, WPF, SQL Server, and third-party APIs.</p>
             </div>
           </div>
-          <div class="process-divider" aria-hidden="true"></div>
-          <div class="process-step">
-            <span class="step-num">03</span>
-            <div>
-              <h4>Test &amp; Launch</h4>
-              <p>Mobile responsiveness checks, smooth animations, deployment, and support.</p>
+          <div class="process-connector" aria-hidden="true"><span></span></div>
+          <div class="process-node">
+            <div class="node-num">03</div>
+            <div class="node-body">
+              <h4>Polish, Launch &amp; Care</h4>
+              <p>Cross-device responsiveness testing, smooth animations, and ongoing support.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Skills & Craft Section -->
     <section id="skills" class="section">
       <div class="container">
-        <div class="section-header blur-reveal">
-          <span class="section-label">Technical Expertise</span>
-          <h2 class="section-title">Core Engineering Stack</h2>
-          <p class="section-desc">
-            Production-proven capabilities across backend automation, modern web development, Windows desktop software, and database engineering.
+        <div class="section-head mask-reveal">
+          <div class="section-kicker">03 // Technical Craft</div>
+          <h2 class="section-title">Core Engineering <em>Disciplines</em></h2>
+          <p class="section-subtitle">
+            Focused mastery across four core technologies powering modern web platforms, Windows desktop software, API automation, and relational data systems.
           </p>
+          <div class="section-rule"></div>
         </div>
 
-        <div class="filter-tabs blur-reveal" id="skill-filters">
-          <button type="button" class="filter-tab active" data-category="All">All Stack</button>
-          <button type="button" class="filter-tab" data-category=".NET">.NET &amp; C#</button>
-          <button type="button" class="filter-tab" data-category="Angular">Angular &amp; Web</button>
-          <button type="button" class="filter-tab" data-category="WPF">WPF Desktop</button>
-          <button type="button" class="filter-tab" data-category="SQL">SQL Server</button>
+        <div class="filter-bar mask-reveal" id="skill-filters">
+          <button type="button" class="filter-btn active" data-category="All">All Disciplines</button>
+          <button type="button" class="filter-btn" data-category=".NET">.NET &amp; C#</button>
+          <button type="button" class="filter-btn" data-category="Angular">Angular &amp; Web</button>
+          <button type="button" class="filter-btn" data-category="WPF">WPF Desktop</button>
+          <button type="button" class="filter-btn" data-category="SQL">SQL Server</button>
         </div>
 
         <div class="skills-grid" id="skills-container">
@@ -280,18 +313,19 @@
       </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="section section-surface">
+    <!-- Experience Dossier Section -->
+    <section id="experience" class="section section-tinted">
       <div class="container">
-        <div class="section-header blur-reveal">
-          <span class="section-label">Experience</span>
-          <h2 class="section-title">Professional Background</h2>
-          <p class="section-desc">
-            Engineering desktop, web, banking, and API integration software at Waysup India PVT LTD.
+        <div class="section-head mask-reveal">
+          <div class="section-kicker">04 // Experience Dossier</div>
+          <h2 class="section-title">Professional <em>Tenure</em></h2>
+          <p class="section-subtitle">
+            Designing and shipping enterprise web, desktop, banking, and API integration software in Vadodara, Gujarat.
           </p>
+          <div class="section-rule"></div>
         </div>
 
-        <div class="experience-wrap" id="experience-timeline">
+        <div class="dossier-container" id="experience-timeline">
           <!-- Populated dynamically -->
         </div>
       </div>
@@ -300,21 +334,22 @@
     <!-- Featured Projects Section -->
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-header blur-reveal">
-          <span class="section-label">Portfolio</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-desc">
-            Waysup Connect (Angular &amp; WPF), API-to-Sage sync automations (Mews, Monstock, AGI, CAP, Exchange Rates), multi-format file processors, and freelance client web solutions.
+        <div class="section-head mask-reveal">
+          <div class="section-kicker">05 // Selected Work</div>
+          <h2 class="section-title">Featured <em>Projects</em></h2>
+          <p class="section-subtitle">
+            Waysup Connect (Angular &amp; WPF), API-to-Sage sync automations (Mews, Monstock, AGI, CAP, Exchange Rates), multi-format file processors, and freelance client websites.
           </p>
+          <div class="section-rule"></div>
         </div>
 
-        <div class="filter-tabs blur-reveal" id="project-filters">
-          <button type="button" class="proj-tab active" data-proj-cat="All">All Projects</button>
-          <button type="button" class="proj-tab" data-proj-cat="Angular">Angular</button>
-          <button type="button" class="proj-tab" data-proj-cat="WPF">WPF</button>
-          <button type="button" class="proj-tab" data-proj-cat=".NET">.NET &amp; Sage</button>
-          <button type="button" class="proj-tab" data-proj-cat="SQL">SQL &amp; Files</button>
-          <button type="button" class="proj-tab" data-proj-cat="Freelance">Freelance Web</button>
+        <div class="filter-bar mask-reveal" id="project-filters">
+          <button type="button" class="proj-btn active" data-proj-cat="All">All Work</button>
+          <button type="button" class="proj-btn" data-proj-cat="Angular">Angular</button>
+          <button type="button" class="proj-btn" data-proj-cat="WPF">WPF</button>
+          <button type="button" class="proj-btn" data-proj-cat=".NET">.NET &amp; Sage</button>
+          <button type="button" class="proj-btn" data-proj-cat="SQL">SQL &amp; Files</button>
+          <button type="button" class="proj-btn" data-proj-cat="Freelance">Freelance Web</button>
         </div>
 
         <div class="projects-grid" id="projects-container">
@@ -323,50 +358,51 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section section-surface">
+    <!-- Contact Atelier Section -->
+    <section id="contact" class="section section-tinted">
       <div class="container">
-        <div class="section-header blur-reveal">
-          <span class="section-label">Get In Touch</span>
-          <h2 class="section-title">Let's Build Something Together</h2>
-          <p class="section-desc">
-            Need a website, custom web application, API-to-Sage automation, or .NET / WPF software? Send a message directly.
+        <div class="section-head mask-reveal">
+          <div class="section-kicker">06 // Commission &amp; Contact</div>
+          <h2 class="section-title">Let's Build <em>Together</em></h2>
+          <p class="section-subtitle">
+            Available for freelance websites, custom web applications, API-to-Sage automation, and .NET / WPF software projects.
           </p>
+          <div class="section-rule"></div>
         </div>
 
         <div class="contact-layout">
-          <div class="contact-details blur-reveal">
-            <div class="contact-item">
-              <div class="contact-ico">✉️</div>
-              <div class="contact-text">
-                <span>Email</span>
-                <strong id="contact-val-email">developer.dotnet@example.com</strong>
+          <div class="contact-list mask-reveal">
+            <div class="contact-row">
+              <div class="contact-badge">✉</div>
+              <div class="contact-info">
+                <span>Direct Email</span>
+                <strong id="contact-val-email">vishalchauhan0812@gmail.com</strong>
               </div>
-              <button type="button" class="copy-chip" data-copy-target="contact-val-email">Copy</button>
+              <button type="button" class="copy-btn" data-copy-target="contact-val-email">Copy</button>
             </div>
 
-            <div class="contact-item">
-              <div class="contact-ico">📞</div>
-              <div class="contact-text">
+            <div class="contact-row">
+              <div class="contact-badge">✆</div>
+              <div class="contact-info">
                 <span>Phone / WhatsApp</span>
                 <strong id="contact-val-phone">+91 9725095241</strong>
               </div>
-              <button type="button" class="copy-chip" data-copy-target="contact-val-phone">Copy</button>
+              <button type="button" class="copy-btn" data-copy-target="contact-val-phone">Copy</button>
             </div>
 
-            <div class="contact-item">
-              <div class="contact-ico">📍</div>
-              <div class="contact-text">
+            <div class="contact-row">
+              <div class="contact-badge">⌖</div>
+              <div class="contact-info">
                 <span>Location</span>
                 <strong id="contact-val-location">Vadodara, Gujarat, India</strong>
               </div>
             </div>
 
-            <div class="contact-item">
-              <div class="contact-ico">🔗</div>
-              <div class="contact-text">
-                <span>Connect</span>
-                <div class="social-links">
+            <div class="contact-row">
+              <div class="contact-badge">↗</div>
+              <div class="contact-info">
+                <span>Profiles</span>
+                <div class="social-row">
                   <a id="contact-link-linkedin" href="https://linkedin.com/in/dotnet-angular-expert" target="_blank" rel="noopener">LinkedIn ↗</a>
                   <a id="contact-link-github" href="https://github.com/dotnet-angular-dev" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
@@ -374,29 +410,29 @@
             </div>
           </div>
 
-          <form class="contact-card blur-reveal" id="contact-form">
-            <div class="form-split">
-              <div class="field">
+          <form class="contact-form mask-reveal" id="contact-form">
+            <div class="form-grid">
+              <div class="input-group">
                 <label for="contact-name">Your Name</label>
                 <input type="text" id="contact-name" placeholder="Full name" required>
               </div>
-              <div class="field">
+              <div class="input-group">
                 <label for="contact-email">Your Email</label>
                 <input type="email" id="contact-email" placeholder="name@company.com" required>
               </div>
             </div>
 
-            <div class="field">
+            <div class="input-group">
               <label for="contact-subject">Project Type / Subject</label>
               <input type="text" id="contact-subject" placeholder="Freelance Website / Web App / .NET Automation" required>
             </div>
 
-            <div class="field">
-              <label for="contact-message">Project Details</label>
-              <textarea id="contact-message" placeholder="Tell me about the website, web app, or integration you want to build..." required></textarea>
+            <div class="input-group">
+              <label for="contact-message">Brief &amp; Requirements</label>
+              <textarea id="contact-message" placeholder="Tell me about your website, web application, or automation idea..." required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <button type="submit" class="btn btn-brass" style="width: 100%;">
               <span>Send Inquiry</span>
               <span class="btn-arrow">→</span>
             </button>
@@ -408,11 +444,11 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Minimalist Editorial Footer -->
   <footer class="site-footer">
     <div class="container footer-row">
-      <div>© <span id="footer-year">2026</span> <strong id="footer-name">Vishal Chauhan</strong>. All rights reserved.</div>
-      <div class="footer-mid">Software Engineer &amp; Freelance Web Developer</div>
+      <div>© <span id="footer-year">2026</span> <strong id="footer-name">Vishal Chauhan</strong></div>
+      <div class="footer-mid">.NET • Angular • WPF • SQL Server • Freelance Web Studio</div>
       <div>Vadodara, Gujarat, India</div>
     </div>
   </footer>
@@ -424,7 +460,7 @@
   <div class="modal-overlay" id="project-modal" aria-hidden="true">
     <div class="modal-panel">
       <div class="modal-head">
-        <h3>Project Details</h3>
+        <h3>Project Case Study</h3>
         <button type="button" class="modal-x" id="btn-close-project" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-content" id="modal-project-content"></div>
@@ -435,10 +471,10 @@
   <div class="modal-overlay" id="resume-modal" aria-hidden="true">
     <div class="modal-panel modal-panel-lg">
       <div class="modal-head">
-        <h3>Resume — Vishal Chauhan</h3>
+        <h3>Curriculum Vitae — Vishal Chauhan</h3>
         <div class="modal-head-btns">
-          <button type="button" id="btn-print-resume" class="btn btn-primary btn-sm">Print / PDF</button>
-          <button type="button" id="btn-download-resume-md" class="btn btn-secondary btn-sm">Download .md</button>
+          <button type="button" id="btn-print-resume" class="btn btn-brass btn-sm">Print / PDF</button>
+          <button type="button" id="btn-download-resume-md" class="btn btn-outline btn-sm">Download .md</button>
           <button type="button" class="modal-x" id="btn-close-resume" aria-label="Close modal">&times;</button>
         </div>
       </div>
